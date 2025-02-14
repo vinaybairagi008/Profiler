@@ -1,0 +1,46 @@
+.delete-quiz {
+    color: red;
+    text-decoration: none;
+}
+
+.copyableText {
+    border: 1px solid #ff6390;
+    border-radius: 28px;
+    width: 80%;
+    padding-left: 1em;
+    padding-right: 1em;
+    font-size: inherit;
+    line-height: inherit;
+    font-family: "Sniglet", cursive;
+    color: #363636;
+}
+
+#cctocopy {
+    height: 30px;
+    line-height: 2;
+    margin: 0px;
+    background: white;
+    color: #ff6390;
+    border: 1px solid #ff6390;
+}
+
+.bluetext {
+    margin-top: 2rem;
+    color: blue;
+}
+
+.pink-rounded {
+    background-color: #ff6390;
+    -moz-border-radius: 4100px;
+    -webkit-border-radius: 4100px;
+    border-radius: 41000px;
+    border-width: 2px;
+    cursor: pointer;
+    justify-content: center;
+    text-align: center;
+    white-space: nowrap;
+    height: auto;
+    width: auto;
+    padding-left: 30px;
+    padding-right: 30px;
+}
