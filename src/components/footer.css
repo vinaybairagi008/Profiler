@@ -1,0 +1,30 @@
+html,
+body {
+    height: 100%;
+    margin: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+.footer-container {
+    background-color: #f8f8f8;
+    padding: 20px;
+    text-align: center;
+    flex-shrink: 0;
+}
+
+.content {
+    flex: 1;
+    overflow-y: auto;
+}
+
+@media (max-width: 360px) {
+    .content {
+        width: 100%;
+        max-width: 360px;
+        max-height: 740px;
+    }
+}
