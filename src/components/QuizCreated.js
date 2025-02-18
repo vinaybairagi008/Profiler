@@ -1,10 +1,12 @@
 import React, { useState } from 'react';
-import { useLocation } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import "../components/quizCreated.css";
 
 export default function QuizCreated() {
 
     const location = useLocation();
+    const navigate = useNavigate();
+
     const { answers, insertId } = location.state || {};
     console.log("Saved Answers:", answers, "InsertId", insertId);
 
@@ -26,17 +28,17 @@ export default function QuizCreated() {
     };
 
     const handleDeleteClick = async () => {
-        alert("HandleDeleteClick Works");
+        alert("HandleDeleteClick::DeleteId", insertId);
 
         try {
-            const response = await fetch("http://localhost:5000/auth/api/delete/quiz", {
+            const response = await fetch(`http://localhost:5000/auth/api/delete/quiz/${insertId}`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
-                },
-                body: insertId
+                }
             });
-            console.log("Response:", response);
+            console.log("Response:", response.json());
+            navigate('/');
         } catch (error) {
             console.error("Error to Deleting this Quiz:", error);
         }
