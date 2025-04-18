@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import "../components/homepage.css";
 
 export default function Homepage({ onNameSubmit }) {
-
     const [name, setName] = useState('');
     const [error, setError] = useState('');
     const navigate = useNavigate();
@@ -36,7 +35,7 @@ export default function Homepage({ onNameSubmit }) {
     };
 
     return (
-        <div className='App'>
+        <main className='App'>
             <form onSubmit={handleSubmit}>
                 <h1 className='whoare'>Who are your Friends share them</h1>
                 <h2>Create Quiz and Check Who can Pass it</h2>
@@ -53,16 +52,16 @@ export default function Homepage({ onNameSubmit }) {
             </form>
             {error && <p style={{ color: 'red' }}>{error}</p>}
 
-            <h3 className='how-to'>How to Play</h3>
+            <h3 className='how-to'>How to Create Quiz</h3>
             <div className='play-rule-div'>
                 <ul className='play-rule'>
                     <li>Enter Your Name</li>
-                    <li>Answer any 10 Questions about yourself</li>
+                    <li>Create the given 10 Questions about yourself</li>
                     <li>Share your quiz-link with your friends</li>
                     <li>Your friends will try to guess the right answers</li>
                     <li>Check the score of your friends at your quiz-link!</li>
                 </ul>
             </div>
-        </div>
+        </main>
     );
 }

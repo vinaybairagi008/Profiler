@@ -16,18 +16,15 @@ const questions = [
 ];
 
 export default function CreateQuiz() {
-
     const location = useLocation();
     const { name } = location.state || {};
     const navigate = useNavigate();
-
     const [selectedAnswers, setSelectedAnswers] = useState({});
     const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
 
     const handleOptionChange = (event) => {
         const { value } = event.target;
         const questionId = questions[currentQuestionIndex].id;
-
         setSelectedAnswers({
             ...selectedAnswers,
             [questionId]: value
@@ -42,9 +39,8 @@ export default function CreateQuiz() {
                 question: question.question,
                 answer: selectedAnswers[question.id] || null
             }));
-
             try {
-                const response = await fetch("http://localhost:5000/auth/api/save/question-answer", {
+                const response = await fetch(`${process.env.REACT_APP_SERVER_URL}/auth/api/save/question-answer`, {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json',
@@ -60,14 +56,12 @@ export default function CreateQuiz() {
             }
         }
     };
-
     const currentQuestion = questions[currentQuestionIndex];
 
     return (
-        <div className='App'>
+        <main className='App'>
             <h3 className='create-'>{name && <p>Welcome, {name}!</p>} Please Create Your Quiz</h3>
             <hr />
-
             <div className="question">
                 <h3 className='create'>{currentQuestion.question}</h3>
                 <div className="radio-container">
@@ -86,10 +80,9 @@ export default function CreateQuiz() {
                     ))}
                 </div>
             </div>
-
             <button onClick={handleNext} disabled={!selectedAnswers[currentQuestion.id]}>
                 Next
             </button>
-        </div>
+        </main>
     );
 }
