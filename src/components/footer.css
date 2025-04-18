@@ -16,6 +16,12 @@ body {
     flex-shrink: 0;
 }
 
+.footer-container.noscroll {
+    position: fixed;
+    bottom: 0;
+    width: 100%;
+}
+
 .content {
     flex: 1;
     overflow-y: auto;

@@ -7,6 +7,10 @@
   pointer-events: none;
 }
 
+main {
+  min-height: calc(100vh - (header height + footer heaight))
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .App-logo {
     animation: App-logo-spin infinite 20s linear;
