@@ -1,92 +1,96 @@
-.create {
+.quiz-container {
     margin-bottom: 20px;
-}
 
-.radio-container {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    max-width: 400px;
-    /* Limit max width for better responsiveness */
-    margin: 0 auto;
-    /* Center the container */
-}
+    .create {
+        margin-bottom: 20px;
+    }
 
-.radio-label {
-    display: flex;
-    justify-content: center;
-    /* Center text horizontally */
-    align-items: center;
-    /* Center text vertically */
-    height: 40px;
-    background-color: lightpink;
-    border: 2px solid #ccc;
-    border-radius: 5px;
-    cursor: pointer;
-    transition: background-color 0.3s, border-color 0.3s;
-    padding: 0 10px;
-    height: 100px;
-    border-radius: 290486px;
-}
-
-.radio-label:hover {
-    background-color: #e0e0e0;
-}
-
-input[type="radio"] {
-    display: none;
-    /* Hide the default radio button */
-}
-
-input[type="radio"]:checked+.radio-label {
-    background-color: #00d3ff;
-    /* border-color: #0056b3; */
-    color: white;
-    /* Change text color when selected */
-}
-
-/* Button styling */
-button {
-    background-color: #006ca4;
-    /* Button color */
-    color: white;
-    /* Button text color */
-    border: none;
-    /* Remove default border */
-    border-radius: 5px;
-    /* Rounded corners */
-    padding: 10px 15px;
-    /* Padding for button */
-    cursor: pointer;
-    /* Pointer on hover */
-    transition: background-color 0.3s;
-    /* Smooth transition */
-    margin-top: 20px;
-    /* Space above the button */
-    width: 23%;
-    /* Full width button for better responsiveness */
-    border-radius: 290486px;
-}
-
-button:hover {
-    background-color: #0056b3;
-    /* Darker shade on hover */
-}
-
-/* Responsive styles for smaller screens */
-@media (max-width: 600px) {
     .radio-container {
-        max-width: 90%;
-        /* Reduce width on small screens */
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-width: 400px;
+        /* Limit max width for better responsiveness */
+        margin: 0 auto;
+        /* Center the container */
     }
 
     .radio-label {
-        font-size: 14px;
-        /* Smaller font size */
+        display: flex;
+        justify-content: center;
+        /* Center text horizontally */
+        align-items: center;
+        /* Center text vertically */
+        height: 40px;
+        background-color: lightpink;
+        border: 2px solid #ccc;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background-color 0.3s, border-color 0.3s;
+        padding: 0 10px;
+        height: 100px;
+        border-radius: 290486px;
     }
 
+    .radio-label:hover {
+        background-color: #e0e0e0;
+    }
+
+    input[type="radio"] {
+        display: none;
+        /* Hide the default radio button */
+    }
+
+    input[type="radio"]:checked+.radio-label {
+        background-color: #00d3ff;
+        /* border-color: #0056b3; */
+        color: white;
+        /* Change text color when selected */
+    }
+
+    /* Button styling */
     button {
-        font-size: 16px;
-        /* Adjust button text size */
+        background-color: #006ca4;
+        /* Button color */
+        color: white;
+        /* Button text color */
+        border: none;
+        /* Remove default border */
+        border-radius: 5px;
+        /* Rounded corners */
+        padding: 10px 15px;
+        /* Padding for button */
+        cursor: pointer;
+        /* Pointer on hover */
+        transition: background-color 0.3s;
+        /* Smooth transition */
+        margin-top: 20px;
+        /* Space above the button */
+        width: 23%;
+        /* Full width button for better responsiveness */
+        border-radius: 290486px;
+    }
+
+    button:hover {
+        background-color: #0056b3;
+        /* Darker shade on hover */
+    }
+
+    /* Responsive styles for smaller screens */
+    @media (max-width: 600px) {
+        .radio-container {
+            max-width: 90%;
+            /* Reduce width on small screens */
+        }
+
+        .radio-label {
+            font-size: 14px;
+            /* Smaller font size */
+        }
+
+        button {
+            font-size: 16px;
+            /* Adjust button text size */
+        }
     }
 }
