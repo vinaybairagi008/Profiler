@@ -1,19 +1,5 @@
-import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useLocation } from 'react-router-dom';
-
-const questions = [
-    { id: 1, question: "What was your first Toy in childhood?", options: ["Toy Car", "Toy Truck", "Toy Bus", "Toy Tracter"] },
-    { id: 2, question: "Which fruit you really likes?", options: ["Apple", "Mango", "Banana", "Orange"] },
-    { id: 3, question: "What is your favorite colour?", options: ["Red", "Blue", "Green", "Black"] },
-    { id: 4, question: "What is your car's colour?", options: ["White", "Black", "Grey", "Other"] },
-    { id: 5, question: "What do you like to have in the morning?", options: ["Tea", "Cofee", "Beer", "Vodka"] },
-    { id: 6, question: "What is the thing you reallyl like to do to make your day good?", options: ["Play Chess", "Working all time", "Chill with friends/family", "Sleeping"] },
-    { id: 7, question: "What is your hobby?", options: ["Cooking", "Indoor Games", "Outdoor Games", "Car Driving"] },
-    { id: 8, question: "What is your happies part of life?", options: ["Husband", "Family", "Friends", "Work Area"] },
-    { id: 9, question: "Do you Smoke?", options: ["Yes", "No"] },
-    { id: 10, question: "Do you Drink?", options: ["Yes", "No"] }
-];
+import React, { useState, useEffect } from 'react';
+import { useNavigate, useLocation } from 'react-router-dom';
 
 export default function PlayQuiz() {
     const location = useLocation();
@@ -23,6 +9,46 @@ export default function PlayQuiz() {
     const [score, setScore] = useState(null);
     const [isSubmitted, setIsSubmitted] = useState(false);
     const navigate = useNavigate();
+    const [questions, setQuestions] = useState([]);
+    const [error, setError] = useState(null);
+    const [loading, setLoading] = useState(true);
+
+    const formatQuestions = (rawData) => {
+        return rawData.map(item => ({
+            id: item.id,
+            question: item.question.replace(/^"|"$/g, '').replace(/\\"/g, '"').trim(),
+            options: (() => {
+                try {
+                    // Convert the stringified options array into a real array
+                    const parsedOptions = JSON.parse(`[${item.options}]`);
+                    return parsedOptions.map(opt => opt.trim());
+                } catch (err) {
+                    console.error('Error parsing options:', item.options, err);
+                    return [];
+                }
+            })()
+        }));
+    };
+
+    useEffect(() => {
+        fetch(`${process.env.REACT_APP_SERVER_URL}/auth/api/create/questions`)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Failed to fetch questions');
+                }
+                return response.json();
+            })
+            .then(data => {
+                const formattedQuestions = formatQuestions(data.Result);
+                setQuestions(formattedQuestions);
+                setLoading(false);
+            })
+            .catch(error => {
+                console.error('Error fetching questions:', error);
+                setError('Error fetching questions');
+                setLoading(false);
+            });
+    }, []);
 
     const handlePlayAgain = () => {
         setSelectedAnswers({});
@@ -70,16 +96,30 @@ export default function PlayQuiz() {
                 }
             } catch (error) {
                 console.error("Error submitting quiz answers:", error);
+                setError('Error submitting quiz answers');
             }
         }
     };
+
+    if (loading) {
+        return <div className='quiz-container'>Loading questions...</div>;
+    }
+
+    if (error) {
+        return <div className='quiz-container'>{error}</div>;
+    }
+
+    if (questions.length === 0) {
+        return <div className='quiz-container'>No questions available.</div>;
+    }
+
     const currentQuestion = questions[currentQuestionIndex];
 
     return (
-        <div className="App">
+        <div className='quiz-container'>
             {!isSubmitted ? (
                 <>
-                    <h3 className="create-">{playerName && <p>Welcome, {playerName}!</p>} Please Create Your Quiz</h3>
+                    <h3 className="create-">{playerName && `Welcome, ${playerName}!`} Please Play the Quiz</h3>
                     <hr />
                     <div className="question">
                         <h3 className="create">{currentQuestion.question}</h3>
@@ -132,8 +172,9 @@ export default function PlayQuiz() {
 
 function calculateScore(finalAnswers, correctAnswers) {
     let score = 0;
-    finalAnswers.forEach((inputItem, index) => {
-        if (inputItem.answer === correctAnswers[index].answer) {
+    finalAnswers.forEach((inputItem) => {
+        const correct = correctAnswers.find(c => c.question === inputItem.question);
+        if (correct && inputItem.answer === correct.answer) {
             score++;
         }
     });

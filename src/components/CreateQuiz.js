@@ -1,19 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import '../components/createQuiz.css';
-
-const questions = [
-    { id: 1, question: "What was your first Toy in childhood?", options: ["Toy Car", "Toy Truck", "Toy Bus", "Toy Tracter"] },
-    { id: 2, question: "Which fruit you really likes?", options: ["Apple", "Mango", "Banana", "Orange"] },
-    { id: 3, question: "What is your favorite colour?", options: ["Red", "Blue", "Green", "Black"] },
-    { id: 4, question: "What is your car's colour?", options: ["White", "Black", "Grey", "Other"] },
-    { id: 5, question: "What do you like to have in the morning?", options: ["Tea", "Cofee", "Beer", "Vodka"] },
-    { id: 6, question: "What is the thing you reallyl like to do to make your day good?", options: ["Play Chess", "Working all time", "Chill with friends/family", "Sleeping"] },
-    { id: 7, question: "What is your hobby?", options: ["Cooking", "Indoor Games", "Outdoor Games", "Car Driving"] },
-    { id: 8, question: "What is your happies part of life?", options: ["Husband", "Family", "Friends", "Work Area"] },
-    { id: 9, question: "Do you Smoke?", options: ["Yes", "No"] },
-    { id: 10, question: "Do you Drink?", options: ["Yes", "No"] }
-];
 
 export default function CreateQuiz() {
     const location = useLocation();
@@ -21,6 +8,48 @@ export default function CreateQuiz() {
     const navigate = useNavigate();
     const [selectedAnswers, setSelectedAnswers] = useState({});
     const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
+    const [questions, setQuestions] = useState([]);
+    const [error, setError] = useState(null);
+    const [loading, setLoading] = useState(true);
+
+    const formatQuestions = (rawData) => {
+        return rawData.map(item => ({
+            id: item.id,
+            question: item.question.replace(/^"|"$/g, '').replace(/\\"/g, '"').trim(),
+            options: (() => {
+                try {
+                    // Convert the stringified options array into a real array
+                    const parsedOptions = JSON.parse(`[${item.options}]`);
+                    return parsedOptions.map(opt => opt.trim());
+                } catch (err) {
+                    console.error('Error parsing options:', item.options, err);
+                    return [];
+                }
+            })()
+        }));
+    };
+
+    useEffect(() => {
+        fetch(`${process.env.REACT_APP_SERVER_URL}/auth/api/create/questions`)
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Failed to fetch questions');
+                }
+                return response.json();
+            })
+            .then(data => {
+                console.log('Data:', data.Result);
+                const formattedQuestions = formatQuestions(data.Result);
+                setQuestions(formattedQuestions);
+                setLoading(false);
+            })
+            .catch(error => {
+                console.error('Error fetching questions:', error);
+                setError('Error fetching questions');
+                setLoading(false);
+            });
+    }, []);
+    console.log('===Questions:', questions);
 
     const handleOptionChange = (event) => {
         const { value } = event.target;
@@ -56,11 +85,24 @@ export default function CreateQuiz() {
             }
         }
     };
+
+    if (loading) {
+        return <div className='quiz-container'>Loading questions...</div>;
+    }
+
+    if (error) {
+        return <div className='quiz-container'>{error}</div>;
+    }
+
+    if (questions.length === 0) {
+        return <div className='quiz-container'>No questions available.</div>;
+    }
+
     const currentQuestion = questions[currentQuestionIndex];
 
     return (
-        <main className='App'>
-            <h3 className='create-'>{name && <p>Welcome, {name}!</p>} Please Create Your Quiz</h3>
+        <div className='quiz-container'>
+            <h3 className='create-'>{name && `Welcome, ${name}! `}Please Create Your Quiz</h3>
             <hr />
             <div className="question">
                 <h3 className='create'>{currentQuestion.question}</h3>
@@ -83,6 +125,6 @@ export default function CreateQuiz() {
             <button onClick={handleNext} disabled={!selectedAnswers[currentQuestion.id]}>
                 Next
             </button>
-        </main>
+        </div>
     );
 }
