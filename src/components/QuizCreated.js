@@ -11,18 +11,6 @@ export default function QuizCreated() {
     const [isCopied, setIsCopied] = useState(false);
     const copyText = `${process.env.REACT_APP_URL}/pre-play-quiz/${insertId}`;
 
-    // const handleCopyClick = () => {
-    //     const textarea = document.createElement('textarea');
-    //     textarea.value = copyText;
-    //     document.body.appendChild(textarea);
-    //     textarea.select();
-    //     textarea.setSelectionRange(0, 99999);
-    //     document.execCommand('copy');
-    //     document.body.removeChild(textarea);
-    //     setIsCopied(true);
-    //     setTimeout(() => setIsCopied(false), 2000);
-    // };
-
     const handleCopyClick = async () => {
         try {
             await navigator.clipboard.writeText(copyText);
