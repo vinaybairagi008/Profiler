@@ -1,0 +1,137 @@
+.whoare {
+    line-height: 1.125;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    margin: 0.67em 0;
+
+    text-align: center;
+    color: black;
+    font-weight: 600;
+    font-size: 30px;
+    font-family: "Sniglet", cursive;
+}
+
+h2 {
+    margin: 10px 0px 40px;
+
+    text-align: center;
+    color: #363636;
+    font-family: "Sniglet", cursive;
+}
+
+
+.text-input {
+    width: 80%;
+    min-height: 40px;
+    border-radius: 290486px;
+    padding-left: 1em;
+    padding-right: 1em;
+    margin-bottom: 10px;
+
+    color: #363636;
+    font-size: 20px;
+    font-family: "Sniglet", cursive;
+    border: 2px solid #ff6390;
+}
+
+.normal-button {
+    width: 80%;
+    min-height: 40px;
+    line-height: 50px;
+    border-radius: 290486px;
+    padding-left: 1em;
+    padding-right: 1em;
+    margin-bottom: 10px;
+
+    color: black;
+    background-color: #00d3ff;
+    display: inline-block;
+    cursor: pointer;
+    font-family: Arial;
+    font-weight: bold;
+    text-align: center;
+    text-decoration: none;
+}
+
+
+.how-to {
+    width: 80%;
+    margin: 0.67em 0;
+    margin-left: 10%;
+    border-radius: 1rem;
+    margin-bottom: 10px;
+
+    background-color: #ffdd57;
+}
+
+.play-rule-div {
+    width: 80%;
+    margin-left: 10%;
+    border-radius: 1rem;
+
+    text-align: left;
+    background-color: #ff6390;
+}
+
+.render-link {
+    list-style-type: none;
+}
+
+
+.create-quiz {
+    width: 80%;
+    margin: 0.67em 0;
+    margin-left: 10%;
+    border-radius: 1rem;
+    margin-bottom: 10px;
+}
+
+.skipButton {
+    text-align: end;
+    text-decoration: none;
+}
+
+.options-div {
+    width: 100%;
+    display: inline-grid;
+    grid-template-columns: 50% 50%;
+    margin-bottom: 25px;
+    font-family: "Sniglet", cursive;
+    color: #363636;
+    list-style-type: none;
+}
+
+.option {
+    background-color: #fff;
+    border: 1px solid #dcdcdc;
+    display: inline-block;
+    cursor: pointer;
+    margin-top: 5px;
+    margin-bottom: 5px;
+    color: #757763;
+    font-size: 1.5rem;
+    width: auto !important;
+    font-weight: bold;
+    padding: 10%;
+    margin: 5px !important;
+    text-decoration: none;
+    text-align: center;
+}
+
+.page-count {
+    color: blue;
+}
+
+.ans-input {
+    width: 80%;
+    min-height: 40px;
+    border-radius: 290486px;
+    padding-left: 1em;
+    padding-right: 1em;
+    margin-bottom: 10px;
+
+    color: #363636;
+    font-size: 20px;
+    font-family: "Sniglet", cursive;
+    border: 2px solid #ff6390;
+}
