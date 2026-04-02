@@ -1,70 +1,107 @@
-# Getting Started with Create React App
+# Profiler — Online Slam Book App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A full stack MERN web application that brings the classic slam book experience online.
+Users create a personalised quiz about themselves, share it with friends via a unique link,
+and collect responses — then view everyone who played and their scores.
 
-## Available Scripts
+🔗 **Live Demo:** https://profiler-rouge.vercel.app
 
-In the project directory, you can run:
+---
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Enter your name to create your personal Profiler
+- Answer 10 predefined personality-style questions about yourself
+- Get a unique shareable link after completing your quiz
+- Friends open your link, answer the same questions about you, and get scored
+- View all responses by name on your personal results page
+- Friends can create their own Profiler directly from your results page
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+---
 
-### `npm test`
+## Tech Stack
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+**Frontend**
+- React.js — component architecture and routing
+- React Router DOM — multi-page navigation (home, quiz, results, share)
+- CSS — custom responsive styling
 
-### `npm run build`
+**Backend** *(separate repo — [Profiler-API](https://github.com/vinaybairagi008/Profiler-API))*
+- Node.js + Express.js — REST API server
+- MySQL — relational database for storing users, questions, and responses
+- Deployed on Render *(in progress)*
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+---
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Project Structure
+```
+src/
+├── components/       # Reusable UI components
+├── pages/            # Route-level page components
+│   ├── Home          # Name entry — game start
+│   ├── Quiz          # 10-question flow
+│   ├── Results       # Shareable link + response viewer
+│   └── Play          # Friend's answer flow via shared link
+├── services/         # API call handlers
+└── App.js            # Route configuration
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+---
 
-### `npm run eject`
+## Getting Started Locally
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+### Prerequisites
+- Node.js v16+
+- Backend API running (see [Profiler-API](https://github.com/vinaybairagi008/Profiler-API))
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Installation
+```bash
+git clone https://github.com/vinaybairagi008/Profiler.git
+cd Profiler
+npm install
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+### Environment Setup
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Create a `.env` file in the root:
+```env
+REACT_APP_API_URL=http://localhost:5000
+```
 
-## Learn More
+### Run
+```bash
+npm start
+```
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+App runs at `http://localhost:3000`
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+---
 
-### Code Splitting
+## Deployment
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Frontend is deployed on **Vercel** via GitHub integration.
+Every push to `main` triggers an automatic redeployment.
 
-### Analyzing the Bundle Size
+Set the following environment variable on Vercel:
+```
+REACT_APP_API_URL = <your-render-backend-url>
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+---
 
-### Making a Progressive Web App
+## Roadmap
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+- [x] Core quiz flow and shareable link
+- [x] Response tracking by player name
+- [x] Vercel deployment
+- [ ] JWT authentication and user accounts
+- [ ] Dashboard to manage multiple Profilers
+- [ ] Backend deployment on Render
+- [ ] Score analytics and leaderboard
 
-### Advanced Configuration
+---
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+## Author
 
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Vinay Bairagi** — Full Stack Developer
+[LinkedIn](https://www.linkedin.com/in/vinaybairagi) · [GitHub](https://github.com/vinaybairagi008)
